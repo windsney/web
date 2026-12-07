@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7b01cf27f74d599215ec1edd2577d7bc {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_7b01cf27f74d599215ec1edd2577d7bc" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_7b01cf27f74d599215ec1edd2577d7bc = L.map(
+                "map_7b01cf27f74d599215ec1edd2577d7bc",
+                {
+                    center: [-16.45598884, -54.63003592],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+
+            
+
+        
+    
+            var tile_layer_39fa00a1352a7a68e3a4618fcf4c14a5 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_39fa00a1352a7a68e3a4618fcf4c14a5.addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var tile_layer_abcc5d1a13ef7ab26ffd4e3894da2b53 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri, Maxar, Earthstar Geographics",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_abcc5d1a13ef7ab26ffd4e3894da2b53.addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var layer_control_200dd863f75c68a6eeb835bc6f8914b0_layers = {
+                base_layers : {
+                    "Ruas (Esri)" : tile_layer_39fa00a1352a7a68e3a4618fcf4c14a5,
+                    "Sat\u00e9lite (Esri)" : tile_layer_abcc5d1a13ef7ab26ffd4e3894da2b53,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_200dd863f75c68a6eeb835bc6f8914b0 = L.control.layers(
+                layer_control_200dd863f75c68a6eeb835bc6f8914b0_layers.base_layers,
+                layer_control_200dd863f75c68a6eeb835bc6f8914b0_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+
+        
+    
+            var marker_32afb837a15dca4a548cbca6e0e3cc1b = L.marker(
+                [-16.481688, -54.607996],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_d12598a61ea1b363f6c58782a807cb74 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f863127dccd2665ce455d337416571b4 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b2e6baab0131ee662bd2348d0c9050ff = $(`<div id="html_b2e6baab0131ee662bd2348d0c9050ff" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (2):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 73 - AV. ESTUDANTES X AV JACARANDAS (COLINA VERDE)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:16:00</li><li><b>CAM 76 - AV. ESTUDANTES X AV JACARANDAS (COLINA VERDE) - SPEED DOME</b><br>Modelo: VIP-5225-SD-IR-IA-FT | 12/7/2026 às 1:16:00</li></ul></div></div>`)[0];
+                popup_f863127dccd2665ce455d337416571b4.setContent(html_b2e6baab0131ee662bd2348d0c9050ff);
+            
+        
+
+        marker_32afb837a15dca4a548cbca6e0e3cc1b.bindPopup(popup_f863127dccd2665ce455d337416571b4)
+        ;
+
+        
+    
+    
+            marker_32afb837a15dca4a548cbca6e0e3cc1b.bindTooltip(
+                `<div>
+                     2 câmera(s) — CAM 73 - AV. ESTUDANTES X AV JACARANDAS (COLINA VERDE)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_32afb837a15dca4a548cbca6e0e3cc1b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_32afb837a15dca4a548cbca6e0e3cc1b.setIcon(icon_d12598a61ea1b363f6c58782a807cb74);
+            
+    
+            var marker_8880f0aa76b97336dd2e55684d228161 = L.marker(
+                [-16.480037, -54.653532],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_f5fe459737938cec60a9d0cfc3727f9b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_29a9e9b840087cf1929147ef5c9b723a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b1ac26e9d532411e3b253b2faf53143f = $(`<div id="html_b1ac26e9d532411e3b253b2faf53143f" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (2):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 328 - ESCOLA GISÉLIO DA NOBREGA (VILA MAMED)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/6/2026 às 0:06:00</li><li><b>CAM 314 - ESCOLA GISÉLIO DA NOBREGA (VILA MAMED)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/6/2026 às 0:06:00</li></ul></div></div>`)[0];
+                popup_29a9e9b840087cf1929147ef5c9b723a.setContent(html_b1ac26e9d532411e3b253b2faf53143f);
+            
+        
+
+        marker_8880f0aa76b97336dd2e55684d228161.bindPopup(popup_29a9e9b840087cf1929147ef5c9b723a)
+        ;
+
+        
+    
+    
+            marker_8880f0aa76b97336dd2e55684d228161.bindTooltip(
+                `<div>
+                     2 câmera(s) — CAM 328 - ESCOLA GISÉLIO DA NOBREGA (VILA MAMED)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8880f0aa76b97336dd2e55684d228161.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8880f0aa76b97336dd2e55684d228161.setIcon(icon_f5fe459737938cec60a9d0cfc3727f9b);
+            
+    
+            var marker_663fc2024c68f4f29b10385c6c09f45e = L.marker(
+                [-16.47717, -54.666548],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_1fdb0fbec670ee7a00bb278955b96d18 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8471315ef450e772c3b15a0d55838b8d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e8bfb6286ae29b5b4b226b544afab4d6 = $(`<div id="html_e8bfb6286ae29b5b4b226b544afab4d6" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (3):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 525 - AV. DANIEL CLEMENTE (RES. ACÁCIAS) (JARDIM MARIA TEREZA)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:10:00</li><li><b>CAM 33 - AV. DANIEL CLEMENTE (RES. ACÁCIAS) (JARDIM MARIA TEREZA)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:10:00</li><li><b>CAM 34 - AV. DANIEL CLEMENTE (RES. ACÁCIAS) (JARDIM MARIA TEREZA)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:10:00</li></ul></div></div>`)[0];
+                popup_8471315ef450e772c3b15a0d55838b8d.setContent(html_e8bfb6286ae29b5b4b226b544afab4d6);
+            
+        
+
+        marker_663fc2024c68f4f29b10385c6c09f45e.bindPopup(popup_8471315ef450e772c3b15a0d55838b8d)
+        ;
+
+        
+    
+    
+            marker_663fc2024c68f4f29b10385c6c09f45e.bindTooltip(
+                `<div>
+                     3 câmera(s) — CAM 525 - AV. DANIEL CLEMENTE (RES. ACÁCIAS) (JARDIM MARIA TEREZA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_663fc2024c68f4f29b10385c6c09f45e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_663fc2024c68f4f29b10385c6c09f45e.setIcon(icon_1fdb0fbec670ee7a00bb278955b96d18);
+            
+    
+            var marker_bc6289b753c1f57f838448e8baaf4e11 = L.marker(
+                [-16.472742, -54.601007],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_f0b0028e91671dbf66f705ed1c18e2e8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf75ab67f78936c6402fa8f1e651f393 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_68aefe20fd9bf8b6881bcdb93d648e05 = $(`<div id="html_68aefe20fd9bf8b6881bcdb93d648e05" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (2):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 62 - AV.PAULISTA X JULIO CAMPOS</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:26:00</li><li><b>CAM 63 - AV. PAULISTA X JULIO CAMPOS</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:26:00</li></ul></div></div>`)[0];
+                popup_cf75ab67f78936c6402fa8f1e651f393.setContent(html_68aefe20fd9bf8b6881bcdb93d648e05);
+            
+        
+
+        marker_bc6289b753c1f57f838448e8baaf4e11.bindPopup(popup_cf75ab67f78936c6402fa8f1e651f393)
+        ;
+
+        
+    
+    
+            marker_bc6289b753c1f57f838448e8baaf4e11.bindTooltip(
+                `<div>
+                     2 câmera(s) — CAM 62 - AV.PAULISTA X JULIO CAMPOS
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_bc6289b753c1f57f838448e8baaf4e11.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bc6289b753c1f57f838448e8baaf4e11.setIcon(icon_f0b0028e91671dbf66f705ed1c18e2e8);
+            
+    
+            var marker_f820410074912f6c42347b4c6d4429ed = L.marker(
+                [-16.472726, -54.632045],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_fe7590bd3a0475dad80cb9181efb0092 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_acd509a82ca0900c77f4659fe85100e3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a155cb5a8bf566f4ffd56e4aad3aff01 = $(`<div id="html_a155cb5a8bf566f4ffd56e4aad3aff01" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (3):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 497 - E.E MAJOR OTAVIO PITALUGA (CENTRO)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:27:00</li><li><b>CAM 496 - E.E MAJOR OTAVIO PITALUGA (CENTRO)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:27:00</li><li><b>E.E MAJOR OTÁVIO PITALUGA - CAM 14 (SPEED DOME)</b><br>Modelo: VIP-5225-SD-IR-IA-FT | 12/7/2026 às 1:27:00</li></ul></div></div>`)[0];
+                popup_acd509a82ca0900c77f4659fe85100e3.setContent(html_a155cb5a8bf566f4ffd56e4aad3aff01);
+            
+        
+
+        marker_f820410074912f6c42347b4c6d4429ed.bindPopup(popup_acd509a82ca0900c77f4659fe85100e3)
+        ;
+
+        
+    
+    
+            marker_f820410074912f6c42347b4c6d4429ed.bindTooltip(
+                `<div>
+                     3 câmera(s) — CAM 497 - E.E MAJOR OTAVIO PITALUGA (CENTRO)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f820410074912f6c42347b4c6d4429ed.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f820410074912f6c42347b4c6d4429ed.setIcon(icon_fe7590bd3a0475dad80cb9181efb0092);
+            
+    
+            var marker_e5f2ae9bc73e17a0b3d6802fd19ecb51 = L.marker(
+                [-16.458758, -54.605696],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_a0591f17a57d9f7bef16c0fcaaaf0daa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ab34956ebf3630e1bec45e3871d507b6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_79831d06b8e2137651ada2fadb6a6a0a = $(`<div id="html_79831d06b8e2137651ada2fadb6a6a0a" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (2):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 366 - ESCOLA MUNICIPAL ROSALINO ANTONIO DA SILVA (JARDIM IGUASSU)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:32:00</li><li><b>CAM 365 - ESCOLA MUNICIPAL ROSALINO ANTONIO DA SILVA (JARDIM IGUASSU)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:32:00</li></ul></div></div>`)[0];
+                popup_ab34956ebf3630e1bec45e3871d507b6.setContent(html_79831d06b8e2137651ada2fadb6a6a0a);
+            
+        
+
+        marker_e5f2ae9bc73e17a0b3d6802fd19ecb51.bindPopup(popup_ab34956ebf3630e1bec45e3871d507b6)
+        ;
+
+        
+    
+    
+            marker_e5f2ae9bc73e17a0b3d6802fd19ecb51.bindTooltip(
+                `<div>
+                     2 câmera(s) — CAM 366 - ESCOLA MUNICIPAL ROSALINO ANTONIO DA SILVA (JARDIM IGUASSU)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e5f2ae9bc73e17a0b3d6802fd19ecb51.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e5f2ae9bc73e17a0b3d6802fd19ecb51.setIcon(icon_a0591f17a57d9f7bef16c0fcaaaf0daa);
+            
+    
+            var marker_895764bd3c2a30ecc91f51018912eb45 = L.marker(
+                [-16.447738, -54.661767],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_aad9bf1bfe3d9bfdd03da3d32a2a6b35 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a7814863bf2d8bb3df467fd6d7560fec = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_12620bb219e9ca72703674a2dc970014 = $(`<div id="html_12620bb219e9ca72703674a2dc970014" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (2):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 37 - UNEMAT (VILA ADRIANA)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:51:00</li><li><b>CAM 113 - UNEMAT (VILA ADRIANA)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:51:00</li></ul></div></div>`)[0];
+                popup_a7814863bf2d8bb3df467fd6d7560fec.setContent(html_12620bb219e9ca72703674a2dc970014);
+            
+        
+
+        marker_895764bd3c2a30ecc91f51018912eb45.bindPopup(popup_a7814863bf2d8bb3df467fd6d7560fec)
+        ;
+
+        
+    
+    
+            marker_895764bd3c2a30ecc91f51018912eb45.bindTooltip(
+                `<div>
+                     2 câmera(s) — CAM 37 - UNEMAT (VILA ADRIANA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_895764bd3c2a30ecc91f51018912eb45.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_895764bd3c2a30ecc91f51018912eb45.setIcon(icon_aad9bf1bfe3d9bfdd03da3d32a2a6b35);
+            
+    
+            var marker_f13526b6539012b85f932398cc5a8222 = L.marker(
+                [-16.442871, -54.623502],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_71036cbc2d05fd3885b1ab56f225ae80 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_973f283c3144e1eba84e4349b7d395e1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_89bb14b2a0268205da461ff046301df1 = $(`<div id="html_89bb14b2a0268205da461ff046301df1" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (2):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 311 - ESCOLA ESTADUAL DANIEL MARTINS DE MOURA (VILA OPERARIA)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:35:00</li><li><b>CAM 331 - ESCOLA ESTADUAL DANIEL MARTINS DE MOURA (VILA OPERARIA)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:35:00</li></ul></div></div>`)[0];
+                popup_973f283c3144e1eba84e4349b7d395e1.setContent(html_89bb14b2a0268205da461ff046301df1);
+            
+        
+
+        marker_f13526b6539012b85f932398cc5a8222.bindPopup(popup_973f283c3144e1eba84e4349b7d395e1)
+        ;
+
+        
+    
+    
+            marker_f13526b6539012b85f932398cc5a8222.bindTooltip(
+                `<div>
+                     2 câmera(s) — CAM 311 - ESCOLA ESTADUAL DANIEL MARTINS DE MOURA (VILA OPERARIA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f13526b6539012b85f932398cc5a8222.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f13526b6539012b85f932398cc5a8222.setIcon(icon_71036cbc2d05fd3885b1ab56f225ae80);
+            
+    
+            var marker_c49290d2477becdc50a585bb89f59fc2 = L.marker(
+                [-16.434905, -54.651455],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_6bb4458bc245ce29c14ea0bfd6d3285f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_748d7702b4242b5e0d838f280036f2c4 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_fe310111cb0b736058d68417decb5730 = $(`<div id="html_fe310111cb0b736058d68417decb5730" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (1):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 411 - ESCOLA GISÉLIO DA NOBREGA (VILA MAMED)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/6/2026 às 0:06:00</li></ul></div></div>`)[0];
+                popup_748d7702b4242b5e0d838f280036f2c4.setContent(html_fe310111cb0b736058d68417decb5730);
+            
+        
+
+        marker_c49290d2477becdc50a585bb89f59fc2.bindPopup(popup_748d7702b4242b5e0d838f280036f2c4)
+        ;
+
+        
+    
+    
+            marker_c49290d2477becdc50a585bb89f59fc2.bindTooltip(
+                `<div>
+                     1 câmera(s) — CAM 411 - ESCOLA GISÉLIO DA NOBREGA (VILA MAMED)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c49290d2477becdc50a585bb89f59fc2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c49290d2477becdc50a585bb89f59fc2.setIcon(icon_6bb4458bc245ce29c14ea0bfd6d3285f);
+            
+    
+            var marker_e3250106130161fcaed27149805df724 = L.marker(
+                [-16.424944, -54.62249],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_8a0b880c16b45c9496b31d6b63c97940 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_683cc8e9ce08fdf3def543b69d2c1e37 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_71440de7cd23d799012e4a4df007368a = $(`<div id="html_71440de7cd23d799012e4a4df007368a" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (2):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 315 - ESCOLA MUNICIPAL IRMÃ ELZA GIOVANELLA (RES. VILA MINEIRA)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:45:00</li><li><b>CAM 329 - ESCOLA MUNICIPAL IRMÃ ELZA GIOVANELLA (RES. VILA MINEIRA)</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:45:00</li></ul></div></div>`)[0];
+                popup_683cc8e9ce08fdf3def543b69d2c1e37.setContent(html_71440de7cd23d799012e4a4df007368a);
+            
+        
+
+        marker_e3250106130161fcaed27149805df724.bindPopup(popup_683cc8e9ce08fdf3def543b69d2c1e37)
+        ;
+
+        
+    
+    
+            marker_e3250106130161fcaed27149805df724.bindTooltip(
+                `<div>
+                     2 câmera(s) — CAM 315 - ESCOLA MUNICIPAL IRMÃ ELZA GIOVANELLA (RES. VILA MINEIRA)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e3250106130161fcaed27149805df724.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e3250106130161fcaed27149805df724.setIcon(icon_8a0b880c16b45c9496b31d6b63c97940);
+            
+    
+            var marker_475269f8749cce1aff5344095aee91e5 = L.marker(
+                [-16.424393, -54.612921],
+                {
+}
+            ).addTo(map_7b01cf27f74d599215ec1edd2577d7bc);
+        
+    
+            var icon_a7451ce40ee376cd44f3a90034624944 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "video-camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b9cdd0e51c485f94495103a650a41dd8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_dba12ad14de87acf8233a105f8d1d120 = $(`<div id="html_dba12ad14de87acf8233a105f8d1d120" style="width: 100.0%; height: 100.0%;"><div style='min-width: 260px;'><b>Ocorrências neste ponto (4):</b><ul style='padding-left: 16px; margin: 6px 0 0 0;'><li><b>CAM 01 - ROTATÓRIA ANEL VIÁRIO X BANDEIRANTES</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:25:00</li><li><b>CAM 02 - ROTATÓRIA ANEL VIÁRIO X BANDEIRANTES</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:25:00</li><li><b>CAM 03 - ROTATÓRIA ANEL VIÁRIO X BANDEIRANTES</b><br>Modelo: VIP-3260-Z-IA-FT | 12/7/2026 às 1:25:00</li><li><b>CAM 617 - ROTATÓRIA ANEL VIÁRIO X BANDEIRANTES (SPEED DOME)</b><br>Modelo: VIP-5225-SD-IR-IA-FT | 12/7/2026 às 1:25:00</li></ul></div></div>`)[0];
+                popup_b9cdd0e51c485f94495103a650a41dd8.setContent(html_dba12ad14de87acf8233a105f8d1d120);
+            
+        
+
+        marker_475269f8749cce1aff5344095aee91e5.bindPopup(popup_b9cdd0e51c485f94495103a650a41dd8)
+        ;
+
+        
+    
+    
+            marker_475269f8749cce1aff5344095aee91e5.bindTooltip(
+                `<div>
+                     4 câmera(s) — CAM 01 - ROTATÓRIA ANEL VIÁRIO X BANDEIRANTES
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_475269f8749cce1aff5344095aee91e5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_475269f8749cce1aff5344095aee91e5.setIcon(icon_a7451ce40ee376cd44f3a90034624944);
+            
+</script>
+</html>
